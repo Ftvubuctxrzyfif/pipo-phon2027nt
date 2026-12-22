@@ -1,0 +1,33 @@
+{
+  "appId": "com.armobileshop.pos",
+  "productName": "AR Mobile Shop",
+  "copyright": "Copyright © AR Mobile Shop",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-server/**/*",
+    "electron/**/*",
+    "public/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "AR-Mobile-Shop-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "AR Mobile Shop",
+    "deleteAppDataOnUninstall": false
+  }
+}
