@@ -1,3 +1,4 @@
+
 name: Build Windows Installer (.EXE)
 
 on:
@@ -9,23 +10,44 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
+
       - name: Install dependencies
         run: npm install
+
       - name: Install Electron packaging tools
         run: npm install -D electron@36 electron-builder@26
+
       - name: Build frontend and server
         run: |
           npm run build
           npm run build:server
+
       - name: Build Windows NSIS installer (.exe)
-        run: npx electron-builder --win --config electron-builder.json
+        run: npx electron-builder --win --config electron-builder.json --publish never
+
+      - name: Verify installer
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem release -Filter "*.exe" | Select-Object -First 1
+          if (-not $installer) {
+            throw "Windows installer was not generated."
+          }
+          Write-Host "Installer generated: $($installer.FullName)"
+
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: AR-Mobile-Shop-Windows-Installer
-          path: release/*.exe
+          path: release/AR-Mobile-Shop-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 30
