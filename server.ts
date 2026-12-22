@@ -1,3 +1,4 @@
+
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,12 +86,21 @@ async function startServer(): Promise<void> {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    const altDist = path.resolve(process.cwd(), 'dist');
-    const staticRoot = fs.existsSync(distDir) ? distDir : altDist;
+    // In production, server.mjs is inside dist-server,
+    // while the frontend dist folder is one level above it.
+    const staticRoot = path.resolve(__dirname, '..', 'dist');
+    const indexFile = path.join(staticRoot, 'index.html');
+
+    if (!fs.existsSync(indexFile)) {
+      throw new Error(
+        `[AR Mobile Shop] Frontend index.html not found: ${indexFile}`
+      );
+    }
+
     app.use(express.static(staticRoot));
+
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(staticRoot, 'index.html'));
+      res.sendFile(indexFile);
     });
   }
 
