@@ -1,7 +1,9 @@
+
 {
   "appId": "com.armobileshop.pos",
   "productName": "AR Mobile Shop",
   "copyright": "Copyright © AR Mobile Shop",
+  "publish": "never",
   "directories": {
     "output": "release"
   },
